@@ -116,8 +116,8 @@ nav.scroll a:hover{background:var(--cy);color:var(--sand)}
 .panel h3{color:var(--mint)}
 .panel p{margin:6px 0 12px;color:var(--ltm)}
 .panel>*{animation:fade .45s both}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid currentColor;opacity:.9}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;align-content:flex-start}
+.tag{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;line-height:1.25;padding:6px 11px;border-radius:7px;background:color-mix(in srgb,currentColor 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 16%,transparent);white-space:nowrap}
 .hint{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--ltm);margin-top:12px}
 .hint button{font:600 14px "Inter Tight",system-ui,sans-serif;color:var(--mint);background:none;border:1px solid #7fe0c977;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
 
@@ -145,7 +145,8 @@ nav.scroll a:hover{background:var(--cy);color:var(--sand)}
 .wk{border-top:3px solid var(--cy);padding-top:20px}
 .win2{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(24px,2.4vw,32px);line-height:1.2;color:var(--cy);margin:14px 0 16px}
 .wk ul{margin:0;padding-left:1.1em}.wk li{margin-bottom:8px}.wk li::marker{color:var(--cy)}.wk a{color:var(--cy);font-weight:600}
-.win{margin-top:14px;padding-top:12px;border-top:1px dashed #0d2a2740;font-size:16px}.win b{color:var(--cy)}
+.win{margin-top:auto;padding-top:14px;border-top:1px solid #0d2a2722;font-size:16px;line-height:1.5}
+.sk .tags{margin-bottom:16px}.win b{color:var(--cy)}
 .c-post{grid-column:span 1}
 .c-half{grid-column:span 2;align-self:center}
 .note{font-size:clamp(24px,2.4vw,34px);line-height:1.2;color:var(--cy);border-left:3px solid var(--cy);padding-left:20px}
@@ -167,7 +168,7 @@ figcaption b{color:var(--ink)}
 .view{height:clamp(340px,46vw,620px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .view img{width:100%;height:auto}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.jump button{font:600 15px "Inter Tight",system-ui,sans-serif;color:var(--cy);background:none;border:1.5px solid var(--cy);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;transition:background .25s,color .25s}
+.jump button{font:600 15px "Inter Tight",system-ui,sans-serif;color:var(--cy);background:none;border:1.5px solid var(--cy);border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;transition:background .25s,color .25s}
 .jump button[aria-pressed=true],.jump button:hover{background:var(--cy);color:var(--sand)}
 .cta{display:inline-flex;margin-top:12px;font-weight:700;color:var(--cy);text-decoration:none;border-bottom:2px solid var(--cy);padding-bottom:2px}
 .neb{margin-top:22px;max-width:520px}
@@ -179,11 +180,11 @@ figcaption b{color:var(--ink)}
 
 /* ---------- skills ---------- */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
-.tabs button{font:600 15px "Inter Tight",system-ui,sans-serif;color:var(--cy);background:none;border:1.5px solid var(--cy);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;transition:background .25s,color .25s}
+.tabs button{font:600 15px "Inter Tight",system-ui,sans-serif;color:var(--cy);background:none;border:1.5px solid var(--cy);border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;transition:background .25s,color .25s}
 .tabs button[aria-pressed=true],.tabs button:hover{background:var(--cy);color:var(--sand)}
-.skills{columns:3 300px;column-gap:clamp(20px,3vw,44px)}
-.sk{break-inside:avoid;border-top:3px solid var(--cy);padding:14px 0 22px}
-.sk h3{margin-bottom:10px}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(24px,3vw,44px) clamp(20px,3vw,44px);align-items:stretch}
+.sk{display:flex;flex-direction:column;border-top:3px solid var(--cy);padding:16px 0 4px}
+.sk h3{margin-bottom:14px}
 .sk.pop{animation:fade .5s both}
 .sk .tag{color:var(--cy)}
 
@@ -208,10 +209,10 @@ summary{cursor:pointer;list-style:none;padding:22px 0;min-height:44px;display:gr
 summary::-webkit-details-marker{display:none}
 summary h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,40px);line-height:1;transition:color .3s,transform .3s}
 summary:hover h3{color:var(--cy);transform:translateX(8px)}
-summary .pm{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--cy);display:grid;place-items:center;font-size:22px;color:var(--cy);transition:transform .35s,background .35s,color .35s}
+summary .pm{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--cy);display:grid;place-items:center;font-size:22px;color:var(--cy);transition:transform .35s,background .35s,color .35s}
 details[open] summary .pm{transform:rotate(45deg);background:var(--cy);color:var(--sand)}
-details .body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;padding:0 0 24px;animation:fade .45s both}
-@media(max-width:760px){details .body{grid-template-columns:minmax(0,1fr)}}
+details .body{display:grid;gap:14px;max-width:62em;padding:0 0 26px;animation:fade .45s both}
+
 details .tag{color:var(--cy)}
 
 /* ---------- education + footer ---------- */
