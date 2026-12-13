@@ -146,7 +146,15 @@ nav.scroll a:hover{background:var(--cy);color:var(--sand)}
 .win2{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(24px,2.4vw,32px);line-height:1.2;color:var(--cy);margin:14px 0 16px}
 .wk ul{margin:0;padding-left:1.1em}.wk li{margin-bottom:8px}.wk li::marker{color:var(--cy)}.wk a{color:var(--cy);font-weight:600}
 .win{margin-top:auto;padding-top:14px;border-top:1px solid #0d2a2722;font-size:16px;line-height:1.5}
-.sk .tags{margin-bottom:16px}.win b{color:var(--cy)}
+.sk .tags{margin-bottom:16px}
+body .tag.key{background:var(--cy);color:var(--sand);box-shadow:none;font-weight:600}
+body .dark .tag.key,body .map .tag.key{background:var(--mint);color:var(--cy2)}
+.legend{margin-top:14px;color:var(--mute);max-width:56em;line-height:2}
+.legend .tag{margin-right:8px;vertical-align:middle}
+.strengths{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(18px,2.4vw,30px);margin-top:30px}
+.st{border-top:3px solid var(--cy);padding-top:14px}
+.st h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.2vw,30px);line-height:1.05;color:var(--cy)}
+.st p{margin-top:8px;color:var(--mute);font-size:16px}.win b{color:var(--cy)}
 .c-post{grid-column:span 1}
 .c-half{grid-column:span 2;align-self:center}
 .note{font-size:clamp(24px,2.4vw,34px);line-height:1.2;color:var(--cy);border-left:3px solid var(--cy);padding-left:20px}
@@ -254,8 +262,25 @@ footer.band{padding-block:28px;font-size:14px;color:var(--mute)}
 <div class="ticker" aria-label="Core skills"><div class="track" id="track"></div></div>
 
 <nav class="scroll band" style="padding-block:8px" aria-label="Sections">
- <a href="#system">The system</a><a href="#numbers">Numbers</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a>
+ <a href="#strengths">Strengths</a><a href="#system">The system</a><a href="#numbers">Numbers</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a>
 </nav>
+
+<section class="band" id="strengths" style="background:var(--sand2)">
+ <div class="wrap">
+  <p class="kicker">Core strengths</p>
+  <h2>What I bring</h2>
+  <div class="strengths">
+   <div class="st"><h3>AI agent development</h3><p>Production agents with memory, tools and human approval, running real business work.</p></div>
+   <div class="st"><h3>Workflow automation</h3><p>n8n, Zapier and AI automations that remove manual hand-offs across a business.</p></div>
+   <div class="st"><h3>Business development</h3><p>Market research, offers and sales channels that grow revenue.</p></div>
+   <div class="st"><h3>AI ad creative</h3><p>Video, image and copy for paid and organic ads, produced in-house at volume.</p></div>
+   <div class="st"><h3>Performance marketing</h3><p>Paid social, search and SEO, measured against leads and sales.</p></div>
+   <div class="st"><h3>Brand building</h3><p>Identity, voice and launch assets, taken from zero to market.</p></div>
+   <div class="st"><h3>E-commerce and sales funnels</h3><p>Stores, landing pages and funnels that turn traffic into orders.</p></div>
+   <div class="st"><h3>Team leadership</h3><p>An offshore development team and a search and ads specialist, directed to deliver.</p></div>
+  </div>
+ </div>
+</section>
 
 <section class="band" id="system">
  <div class="wrap feature">
@@ -323,7 +348,8 @@ footer.band{padding-block:28px;font-size:14px;color:var(--mute)}
 <section class="band" id="skills" style="background:var(--sand2)">
  <div class="wrap">
   <p class="kicker">Index</p>
-  <h2>Technical skills</h2>
+  <h2>Skills</h2>
+  <p class="legend"><span class="tag key">Highlighted</span> skills are what a Chief Agent Officer is hired for: mapping workflows, deploying agents that run in production, and owning the commercial result.</p>
   <div class="tabs" id="tabs" role="group" aria-label="Skill areas"></div>
   <div class="skills" id="skillGrid"></div>
  </div>
@@ -405,7 +431,7 @@ footer.band{padding-block:28px;font-size:14px;color:var(--mute)}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(pointer: fine)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tags=a=>'<div class="tags">'+a.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div>';
+const tags=a=>'<div class="tags">'+a.map(t=>t[0]==='*'?'<span class="tag key">'+esc(t.slice(1))+'</span>':'<span class="tag">'+esc(t)+'</span>').join('')+'</div>';
 
 /* cover name, split letters */
 const nameHTML=['Arfan','Zaman'].map((w,r)=>'<span class="row">'+[...w].map((ch,i)=>'<span style="animation-delay:'+(.25+r*.12+i*.05).toFixed(2)+'s">'+ch+'</span>').join('')+'</span>').join('');
@@ -423,7 +449,7 @@ addEventListener('scroll',()=>{if(sTick)return;sTick=true;requestAnimationFrame(
  prog.style.transform='scaleX('+(h>0?y/h:0).toFixed(4)+')';if(!reduce&&y<1200)cover.style.setProperty('--sy',y.toFixed(0))})},{passive:true});
 
 /* ticker */
-const tick=['Business development','Japanese imports','Claude Code','Multi-agent systems','Model Context Protocol','Python','Prompt engineering','Generative video','FFmpeg','Git automation','Three.js','GSAP','SEO · AEO · GEO','Web and CRM development'];
+const tick=['AI agent development','Business development','Japanese imports','n8n','Zapier','AI automations','Claude Code','Multi-agent systems','Model Context Protocol','Python','Prompt engineering','Generative video','FFmpeg','Git automation','Three.js','GSAP','SEO · AEO · GEO','Web and CRM development'];
 document.getElementById('track').innerHTML=[...tick,...tick].map(t=>'<span>'+esc(t)+'</span>').join('');
 
 /* agent map */
@@ -483,16 +509,17 @@ setPer(false);
 
 /* skills */
 const skills=[
- {a:'Growth',h:'Business development',r:'Sets the growth direction for a licensed car dealer: what to stock, what to offer and where to sell it, based on market research.',t:['Market and niche research','Japanese import sourcing','Offer and pricing strategy','Sales channel planning','Revenue growth']},
- {a:'AI',h:'Agentic AI and LLMs',r:'One agent system now does the work of a 4–5 person marketing team, saving $3,000–4,000+ a month.',t:['Claude Code','Anthropic Claude models','Multi-agent and subagent orchestration','Model Context Protocol (MCP)','Custom agent skills','Lifecycle hooks','Memory and context design','Prompt engineering','Human-in-the-loop approvals']},
- {a:'AI',h:'Automation and integrations',r:'Saves 20–30+ hours every month by removing manual hand-offs between tools.',t:['MCP: Google Drive, Calendar, Figma','Web-scraping APIs','Generative-media APIs','Event-driven automation','Scheduled tasks','Agent runbooks and workflow mapping']},
+ {a:'AI',h:'AI agent development',r:'One agent system now does the work of a 4–5 person marketing team, saving $3,000–4,000+ a month.',t:['*Custom AI agent builds','*Multi-agent orchestration','*Model Context Protocol (MCP)','*Human-in-the-loop approvals','Claude Code','Anthropic Claude models','Custom agent skills','Lifecycle hooks','Memory and context design','Prompt engineering']},
+ {a:'AI',h:'Workflow automation (n8n, Zapier)',r:'Saves 20–30+ hours every month: n8n, Zapier and AI automations remove the manual hand-offs between tools.',t:['*Workflow mapping','*n8n workflows','*Zapier automations','*AI automations','Agent runbooks','MCP: Google Drive, Calendar, Figma','Web-scraping APIs','Event-driven automation','Scheduled tasks']},
+ {a:'Growth',h:'Business development',r:'Sets the growth direction for a licensed car dealer: what to stock, what to offer and where to sell it, based on market research.',t:['*Revenue growth','*Market and niche research','Japanese import sourcing','Offer and pricing strategy','Sales channel planning']},
+ {a:'Growth',h:'Performance marketing',r:'Owns search and paid growth for two brands and directs an SEO, AEO, GEO and ads specialist.',t:['*Paid ads (Google, Meta)','*Performance tracking','SEO','AEO','GEO','Google Business Profile','Meta Business Suite']},
+ {a:'Growth',h:'Brand building and e-commerce',r:'Took Aureus Detailing from no brand to a launched business with its own website and online booking.',t:['*Sales funnel design','Brand identity systems','Brand guidelines and voice','E-commerce store builds','Conversion-focused UX']},
+ {a:'Media',h:'AI ad creative',r:'50–60+ posts a month, mostly reels, plus the Car Smarts series, with the same characters, cars and voice every time.',t:['*AI video ads','AI image ads','Ad scripts and hooks','Higgsfield','Seedance','Kling','Character consistency (Soul ID)','Voice cloning','Kokoro TTS','FFmpeg pipelines']},
+ {a:'Build',h:'Web and product',r:'Launched aureusdetailing.com.au with online booking and built neboolyte.com; the Monsoor Motors website and CRM are in development.',t:['*Website and CRM development','*Offshore team management','GSAP motion','Three.js 3D','Responsive front end','GitHub Pages']},
  {a:'Build',h:'Programming',r:'Python tools process every car photo and branded post in batches: plate blurring, white balance and layouts.',t:['Python','Bash and zsh','JavaScript','HTML/CSS','Swift (Apple Vision)']},
- {a:'Build',h:'Web and product',r:'Launched aureusdetailing.com.au with online booking and built neboolyte.com; the Monsoor Motors website and CRM are in development.',t:['Website and CRM development','GSAP motion','Three.js 3D','Responsive front end','GitHub Pages','Conversion-focused UX','Offshore team management']},
- {a:'Build',h:'DevOps and tooling',r:'Every change is saved automatically: 150+ commits, a full audit trail and no work done twice.',t:['Git and GitHub','Branching and worktrees','conda and pip','macOS command line','Version-controlled knowledge base']},
- {a:'Media',h:'Generative media',r:'50–60+ posts a month, mostly reels, plus the Car Smarts series, with the same characters, cars and voice every time.',t:['Higgsfield','Seedance','Kling','Character consistency (Soul ID)','Voice cloning','Kokoro TTS','FFmpeg pipelines']},
- {a:'Growth',h:'Digital growth',r:'Owns search and social growth for two brands and directs an SEO, AEO, GEO and ads specialist.',t:['SEO','AEO','GEO','Google Business Profile','Meta Business Suite','Paid ads (Google, Meta)','Performance tracking']},
- {a:'Growth',h:'Engineering foundation',r:'Every workflow is mapped before it is automated and every agent run is logged, so failures are traced to a cause, not guessed.',t:['Electrical and electronic systems','Process mapping and failure analysis','Root-cause debugging']}];
-const areas=[['All','All'],['AI','AI and automation'],['Build','Software'],['Media','Generative media'],['Growth','Business and growth']];
+ {a:'Build',h:'DevOps and tooling',r:'Every change is saved automatically: 150+ commits, a full audit trail and no work done twice.',t:['*Audit trail for every agent run','Git and GitHub','Branching and worktrees','conda and pip','macOS command line']},
+ {a:'Growth',h:'Engineering foundation',r:'Every workflow is mapped before it is automated and every agent run is logged, so failures are traced to a cause, not guessed.',t:['*Process mapping and failure analysis','Electrical and electronic systems','Root-cause debugging']}];
+const areas=[['All','All'],['AI','AI and automation'],['Build','Software'],['Media','AI ad creative'],['Growth','Business, brand and marketing']];
 const tabsEl=document.getElementById('tabs'),skEl=document.getElementById('skillGrid');
 tabsEl.innerHTML=areas.map(([k,l])=>'<button id="tab-'+k+'" data-a="'+k+'" aria-pressed="'+(k==='All')+'">'+l+'</button>').join('');
 function filt(a,an){tabsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a===a)));
